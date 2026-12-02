@@ -32,4 +32,24 @@ public class Campesino extends Personaje {
 	}
 	
 	
+
+    @Override
+    public void play() {
+        if (herramienta.equalsIgnoreCase("Azada")) {
+            cosechaRecolectada += 5;
+        } else if (herramienta.equalsIgnoreCase("Hoz")) {
+            cosechaRecolectada += 3;
+        } else {
+            cosechaRecolectada += 1;
+        }
+        System.out.println(getNombre() + " trabaja la tierra con " + herramienta + ". Cosecha recolectada: " + cosechaRecolectada);
+    }
+
+    public void venderCosecha() {
+        int monedas = 100 * cosechaRecolectada;
+        System.out.println(getNombre() + " vende su cosecha y gana " + monedas + " monedas.");
+        cosechaRecolectada = 0;
+    }
+
+	
 }

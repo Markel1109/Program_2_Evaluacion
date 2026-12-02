@@ -5,12 +5,22 @@ public class Personaje {
 	private String nombre;
 	private int nivel;
 	private int puntosVida;
+	private static int numeroPersonajes=0;
 	
 	public Personaje(String nombre, int nivel, int puntosVida) {
 		super();
 		this.nombre = nombre;
 		this.nivel = nivel;
 		this.puntosVida = puntosVida;
+		numeroPersonajes++;
+	}
+
+	public static int getNumeroPersonajes() {
+		return numeroPersonajes;
+	}
+
+	public static void setNumeroPersonajes(int numeroPersonajes) {
+		Personaje.numeroPersonajes = numeroPersonajes;
 	}
 
 	public String getNombre() {
@@ -56,6 +66,11 @@ public class Personaje {
 		System.out.println(nombre + " recibe " + cantidad + " puntos de danio. Vida restante: " + puntosVida);
 		
 		return puntosVida;
+	}
+	
+	public void soloPersonaje() {
+		
+		System.out.println("Este metodo lo tiene solo el personaje.");
 	}
 	
 }

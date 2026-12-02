@@ -45,5 +45,25 @@ public class Soldado extends Personaje {
 		
 	}
 	
+	@Override
+	public int recibirDaño(int cantidad) {
+	    int dañoReducido = cantidad - armadura;
+	    if (dañoReducido < 0) {
+	        dañoReducido = 0;
+	    }
+	    int nuevaVida = getPuntosVida() - dañoReducido;
+	    if (nuevaVida < 0) {
+	        nuevaVida = 0;
+	    }
+	    setPuntosVida(nuevaVida);
+
+	    System.out.println(getNombre() + " bloquea con su armadura (" + armadura + ") un daño inicial de " + cantidad
+	            + " -> recibe " + dañoReducido + " de daño. Vida restante: " + getPuntosVida());
+	    return dañoReducido;
+	}
+	
+	public void soloSoldado() {
+		System.out.println("Este metodo lo tiene solo el soldado");
+	}
 	
 }
