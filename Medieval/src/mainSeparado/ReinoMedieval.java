@@ -38,6 +38,7 @@ public class ReinoMedieval {
 		
 		personajeAL.remove(1);
 		
+		
 		for (int i=0 ; i<personajeAL.size() ; i++) {
 			
 			if(personajeAL.get(i) != null);
