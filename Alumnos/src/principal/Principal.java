@@ -2,6 +2,7 @@ package principal;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.ListIterator;
 import java.util.Scanner;
 
@@ -15,12 +16,16 @@ public class Principal {
 		ArrayList <Alumno> alumnos = new ArrayList <Alumno> ();
 		
 		Scanner cs = new Scanner (System.in);
-		alumnos.add(new Alumno("nif1", "nombre1", null, Ciclo.DAM, true));
-		alumnos.add(new Alumno("nif2", "nombre2", null, Ciclo.DAW, false));
+		alumnos.add(new Alumno("nif1", "Alba", LocalDate.parse("2025-01-01"), Ciclo.DAM, true));
+		alumnos.add(new Alumno("nif2", "Pedro", LocalDate.parse("2010-01-01"), Ciclo.DAW, false));
+		alumnos.add(new Alumno("nif1", "Juan", LocalDate.parse("2021-07-10"), Ciclo.DAW, true));
 		char opcion;
 		
+		
+		
+		
 		do {
-			System.out.println("MENU DE EXCURSIONES");
+			System.out.println("- ALUMNADO -");
 			System.out.println("A.- Matricular");
 			System.out.println("B.- Listado de alumno/s");
 			System.out.println("C.- Listado de toda la información disponible de un alumno/a ");
@@ -45,7 +50,7 @@ public class Principal {
 					break;
 					
 				case 'C': 
-					listadoEspecifico(); 
+					listadoEspecifico(alumnos, cs); 
 					break;
 					
 				case 'D': 
@@ -53,7 +58,7 @@ public class Principal {
 					break;
 					
 				case 'E': 
-					modificarCampo(); 
+					modificarCampo(alumnos, cs); 
 					break;
 					
 				case 'F': 
@@ -93,11 +98,34 @@ public class Principal {
 		}
 		}
 	
-	public static void listadoEspecifico() {
+	public static void listadoEspecifico(ArrayList <Alumno> alumnos, Scanner cs) {
 		
+		if(alumnos.isEmpty()) {
+			System.out.println("AVISO: no hay alumnos introducidos");
+			return;
+		}
+		
+		System.out.println("Introduce el NIF del alumno: ");
+		String nif = cs.nextLine();
+		boolean encontrado = false;
+		
+		ListIterator <Alumno> itAlumno = alumnos.listIterator();
+		
+		while(itAlumno.hasNext()) {
+			Alumno alumno = itAlumno.next();
+			
+			if(alumno.getNif().equalsIgnoreCase(nif)) {
+				encontrado = true;
+				itAlumno.toString();
 	}
 	
-	
+		}	
+		
+		if (encontrado == false) {
+			System.out.println("ERROR: no existe ningún alumno con ese NIF");
+			return;
+		}
+	}
 	
 	public static void modificarDatos(ArrayList <Alumno> alumnos, Scanner cs) {
 		
@@ -129,22 +157,23 @@ public class Principal {
 		        	alumno.setNombre(nuevoNombre);
 		        }
 		        
-		        System.out.println("Introduce la nueva Fecha (Enter para mantenerla): " );
-		        LocalDate nuevaFecha = LocalDate.parse(cs.nextLine());
-		        
+		        System.out.println("Introduce la nueva Fecha (AAAA-MM-DD)(Enter para mantenerla): " );
+				LocalDate nuevaFecha = LocalDate.parse(cs.nextLine());
+				if(nuevaFecha != null) {
+		        	alumno.setFecha_nac(nuevaFecha);
+		        }
 		        
 		        System.out.println("Introduce si es repetidor (Enter para mantenerlo): " );
 		        String nuevoRepetidor = cs.nextLine();
-		        if(!nuevoNombre.equalsIgnoreCase("") && nuevoNombre.equalsIgnoreCase("si")) {
+		        if(!nuevoRepetidor.equalsIgnoreCase("") && nuevoRepetidor.equalsIgnoreCase("si")) {
 		        	alumno.setRepetidor(true);
+		        }
+		        else {
+		        	alumno.setRepetidor(false);
 		        }
 		            
 		        }
-
-		       
-				
-				
-						
+					
 			}
 		
 		
@@ -154,8 +183,38 @@ public class Principal {
 		}
 	}
 	
-	public static void modificarCampo() {
+	public static void modificarCampo(ArrayList <Alumno> alumnos, Scanner cs) {
 		
+		if(alumnos.isEmpty()) {
+			System.out.println("AVISO: no hay alumnos introducidos");
+			return;
+		}
+		
+		System.out.println("Introduce la edad del alumno: ");
+		int edad = Integer.parseInt(cs.nextLine());
+		boolean encontrado = false;
+		
+		ListIterator <Alumno> itAlumno = alumnos.listIterator();
+		while(itAlumno.hasNext()) {
+			Alumno alumno = itAlumno.next();
+		
+			if ((LocalDate.now().getYear()-alumno.getFecha_nac().getYear()) == edad) {
+				
+				encontrado = true;
+				boolean repetidor = alumno.isRepetidor();
+				alumno.setRepetidor(!repetidor);
+			}
+	}
+		
+		if (encontrado == false) {
+			System.out.println("ERROR: no existe ningún alumno con ese NIF");
+			return;
+		}
+		
+		for(Alumno alumno : alumnos) {
+			System.out.println(alumno.toString());
+			
+		}
 	}
 	public static void darDeBaja(ArrayList <Alumno> alumnos, Scanner cs) {
 		
@@ -168,7 +227,7 @@ public class Principal {
 		String nif = cs.nextLine();
 		boolean encontrado = false;
 		
-		ListIterator<Alumno> itAlumno = alumnos.listIterator();
+		ListIterator <Alumno> itAlumno = alumnos.listIterator();
 		while(itAlumno.hasNext()) {
 			Alumno alumno = itAlumno.next();
 			

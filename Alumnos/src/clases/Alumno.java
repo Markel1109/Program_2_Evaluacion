@@ -2,7 +2,7 @@ package clases;
 
 import java.time.LocalDate;
 
-public class Alumno {
+public class Alumno implements Comparable <Alumno> {
 	private String nif;
 	private String nombre;
 	private LocalDate fecha_nac;
@@ -63,4 +63,17 @@ public class Alumno {
 		return "Alumno [nif=" + nif + ", nombre=" + nombre + ", fecha_nac=" + fecha_nac + ", ciclo=" + ciclo
 				+ ", repetidor=" + repetidor + "]";
 	}
+
+	@Override
+	public int compareTo(Alumno otro) {
+		
+//		return this.nombre.compareToIgnoreCase(otro.nombre);
+		return otro.getFecha_nac().getYear() - this.getFecha_nac().getYear();
+//		if(otro.getCiclo() == this.getCiclo()) 
+//			return this.nombre.compareToIgnoreCase(otro.nombre);
+		
+		
+	}
+	
+	
 }
