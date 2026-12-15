@@ -17,7 +17,7 @@ public class Ejercicio2Logger {
     	fileHandler = new FileHandler("logs/ficheroLog.log",true);
     	logger.addHandler(fileHandler);
      	fileHandler.setLevel(Level.ALL);
-     	fileHandler.setFormatter(new SimpleFormatter());
+     	fileHandler.setFormatter(new HTMLFormatter());
     	}
     	catch (IOException mensaje) {
     		System.err.println("No se pudo crear el fichero log: " + mensaje.getMessage());
