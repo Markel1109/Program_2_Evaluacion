@@ -1,8 +1,10 @@
 package base;
 
 import java.io.IOException;
+
 import java.util.logging.*;
-import java.util.logging.Formatter;
+import java.util.logging.FileHandler;
+
 
 
 public class Ejercicio3Logger {
@@ -16,9 +18,9 @@ public class Ejercicio3Logger {
     	
     	try {	
     	
-    	fileHandler = new FileHandler("logs/ficheroLog.log",true);
+    	fileHandler = new FileHandler("htmls/ficheroHTMl.html",true);
     	logger.addHandler(fileHandler);
-     	fileHandler.setLevel(Level.ALL);
+     	fileHandler.setLevel(Level.INFO);
      	fileHandler.setFormatter(new HTMLFormatter());
     	}
     	catch (IOException mensaje) {
@@ -44,6 +46,7 @@ public class Ejercicio3Logger {
       	logger.info("Resultado multiplicacion " + r2);
       	
       	try {
+      		logger.info("División de 10 / 0");
          calc.div(10, 0);
       	}
       	catch (Exception pepe){
